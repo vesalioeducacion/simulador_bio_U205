@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIOLOGÍA - Citoesqueleto, Endomembranas y Organelas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f7f9f6;
+        }
+        /* Estilo visual unificado UCCuyo (Verde Oliva) */
+        .text-accent { color: #436600; }
+        .bg-accent { background-color: #436600; }
+        .bg-accent-hover:hover { background-color: #324d00; }
+        .bg-accent-light { background-color: #f1f6eb; }
+        .border-accent { border-color: #436600; }
+
+        .text-primary { color: #436600; }
+        .bg-primary { background-color: #436600; }
+        .bg-primary-dark { background-color: #324d00; }
+        .border-primary { border-color: #436600; }
+        
+        .focus-accent:focus {
+            border-color: #436600;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 102, 0, 0.2);
+        }
+
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Cabecera Institucional UCCuyo -->
+    <header class="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-accent flex items-center justify-center text-white font-bold text-xl shadow-md">
+                    B
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-gray-800 tracking-wide uppercase">BIOLOGÍA</h1>
+                    <p class="text-xs text-gray-500 font-semibold">PreMédico (Facultad de Cs. Médicas - UCCuyo)</p>
+                </div>
+            </div>
+            <!-- Botón de Guía de Estudio -->
+            <button onclick="openHelpModal()" class="flex items-center gap-1.5 px-3 py-1.5 bg-accent text-white text-xs font-semibold rounded-lg shadow-sm hover:opacity-90 transition">
+                <i class="fa-solid fa-graduation-cap"></i>
+                Guía de Uso
+            </button>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow max-w-6xl w-full mx-auto p-4 md:p-6 flex flex-col lg:flex-row gap-6 lg:h-[calc(100vh-140px)] lg:overflow-hidden">
+        
+        <!-- Menú de Navegación Lateral -->
+        <nav class="w-full lg:w-64 flex flex-row lg:flex-col gap-2 bg-white p-3 rounded-2xl shadow-sm border border-gray-100 overflow-x-auto lg:overflow-x-visible whitespace-nowrap lg:whitespace-normal sticky top-20 h-fit lg:h-full shrink-0">
+            <button onclick="app.switchTab('citoesqueleto')" id="btn-tab-citoesqueleto" class="bg-accent text-white flex-1 lg:flex-none text-left py-2.5 px-4 rounded-xl text-sm font-semibold transition shadow-sm">
+                Citoesqueleto
+            </button>
+            <button onclick="app.switchTab('endomembranas')" id="btn-tab-endomembranas" class="text-gray-700 hover:bg-gray-100 flex-1 lg:flex-none text-left py-2.5 px-4 rounded-xl text-sm font-medium transition">
+                Sistema de Endomembranas
+            </button>
+            <button onclick="app.switchTab('organelas')" id="btn-tab-organelas" class="text-gray-700 hover:bg-gray-100 flex-1 lg:flex-none text-left py-2.5 px-4 rounded-xl text-sm font-medium transition">
+                Lisosomas y Peroxisomas
+            </button>
+            <button onclick="app.switchTab('trafico')" id="btn-tab-trafico" class="text-gray-700 hover:bg-gray-100 flex-1 lg:flex-none text-left py-2.5 px-4 rounded-xl text-sm font-medium transition">
+                Membrana y Tráfico
+            </button>
+        </nav>
+        
+        <!-- Contenedor de la Guía y Notas -->
+        <div class="flex-grow flex flex-col lg:flex-row gap-6 items-stretch lg:h-full lg:overflow-hidden">
+            
+            <!-- Selector de Conceptos -->
+            <div class="flex-grow bg-white rounded-2xl border border-gray-150 p-5 flex flex-col h-[350px] lg:h-full shadow-sm overflow-hidden">
+                <div class="border-b border-gray-100 pb-3 mb-4 shrink-0 flex items-center justify-between">
+                    <h2 class="font-bold text-sm text-gray-800 uppercase tracking-wide flex items-center gap-2">
+                        <span>Conceptos de Estudio</span>
+                    </h2>
+                    <span id="tab-label" class="bg-accent-light text-accent text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Citoesqueleto</span>
+                </div>
+                <div id="concept-list" class="flex-1 overflow-y-auto custom-scroll space-y-2.5 pr-1">
+                    <!-- Concept list buttons injected here -->
+                </div>
+            </div>
+
+            <!-- Panel de Control y Detalles (Lado Derecho) -->
+            <aside class="w-full lg:w-96 bg-white rounded-2xl border border-gray-100 p-5 flex flex-col justify-between shadow-sm h-full lg:h-full custom-scroll overflow-y-auto">
+                <div id="panel-content" class="space-y-5">
+                    <!-- Contenido dinámico inyectado por JS -->
+                </div>
+                
+                <div class="mt-4 pt-4 border-t border-gray-100 text-xs text-gray-500">
+                    <p class="leading-relaxed" id="panel-clinical-note"><strong class="text-gray-700 font-bold">Nota clínica:</strong> Las mutaciones en las proteínas de anclaje celular debilitan los tejidos, provocando fragilidad mecánica.</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-3">
+        <div class="max-w-6xl mx-auto px-4 text-center text-xs text-gray-500 font-semibold tracking-wide">
+            Desarrollado por vesalio - Todos los derechos reservados
+        </div>
+    </footer>
+
+    <!-- Modal Guía de Estudio -->
+    <div id="help-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white border border-slate-200 max-w-lg w-full rounded-2xl p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+                <h3 class="font-bold text-sm text-slate-800 flex items-center space-x-2">
+                    <i class="fa-solid fa-graduation-cap text-accent"></i>
+                    <span>Guía de Uso: Atlas Conceptual</span>
+                </h3>
+                <button onclick="closeHelpModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="space-y-3.5 text-xs text-slate-600 leading-relaxed overflow-y-auto max-h-[380px] pr-2 custom-scroll">
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-150">
+                    <strong class="text-accent block mb-1">1. Menú Lateral</strong>
+                    Utilice la barra lateral izquierda para navegar por las diferentes pestañas temáticas de la unidad.
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-150">
+                    <strong class="text-accent block mb-1">2. Selección de Conceptos</strong>
+                    Haga clic sobre cualquiera de los conceptos del panel central para ver la descripción científica completa y detallada en la columna derecha.
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-150">
+                    <strong class="text-accent block mb-1">3. Orientación Médica</strong>
+                    Preste especial atención al apartado "Relación con la Medicina" dentro de cada ficha, el cual conecta los conceptos moleculares con patologías evaluadas en el ingreso.
+                </div>
+            </div>
+            <div class="pt-2 flex justify-end">
+                <button onclick="closeHelpModal()" class="w-full bg-accent hover:opacity-90 text-white py-2.5 rounded-xl text-xs font-semibold transition shadow-sm">
+                    ¡Comenzar Actividad!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script de Datos y Lógica -->
+    <script>
+        class AtlasConceptos {
+            constructor() {
+                this.activeTab = 'citoesqueleto'; // citoesqueleto, endomembranas, organelas, trafico
+                this.activeConceptIdx = 0;
+                
+                // Base de datos de conceptos (extensos y con relaciones a la medicina sin símbolos LaTeX)
+                this.data = {
+                    citoesqueleto: [
+                        {
+                            title: "Microtúbulos",
+                            definition: "Los microtúbulos constituyen los elementos citoesqueléticos de mayor grosor en la célula eucariota. Tienen la forma de cilindros huecos, rectos y rígidos con un diámetro externo de veinticinco nanómetros. Se originan a partir de la polimerización y autoensamblaje termodinámico de heterodímeros de proteínas globulares denominadas tubulina alfa y tubulina beta, las cuales se alinean linealmente para conformar trece protofilamentos individuales dispuestos en círculo. Este orgánulo proporciona el soporte estructural principal de la célula, organiza la disposición espacial tridimensional de los organelos citoplasmáticos y constituye el andamiaje fundamental para el transporte intracelular, así como la estructura interna del huso mitótico y de los apéndices motiles como cilios y flagelos.",
+                            bullets: [
+                                "<strong>Polaridad química y funcional:</strong> Presentan un extremo negativo de crecimiento lento, el cual se encuentra comúnmente anclado al centrosoma o centro organizador de microtúbulos, y un extremo positivo de crecimiento rápido que se extiende hacia la periferia celular.",
+                                "<strong>Inestabilidad dinámica:</strong> Proceso constante de recambio caracterizado por la alternancia estocástica entre fases de polimerización y fases de despolimerización rápida, regulado por la hidrólisis de guanosina trifosfato acoplada a la tubulina beta.",
+                                "<strong>Proteínas motoras asociadas:</strong> Las quinesinas se desplazan hacia el extremo positivo realizando el transporte anterógrado de vesículas y orgánulos, mientras que las dineínas citoplasmáticas caminan hacia el extremo negativo realizando el transporte retrógrado."
+                            ],
+                            clinical: "El Síndrome de Kartagener (o discinesia ciliar primaria) es una patología hereditaria causada por mutaciones genéticas que provocan la ausencia congénita de los brazos de la proteína dineína en los cilios y flagelos. Clínicamente, el paciente presenta infecciones pulmonares de repetición debido a la falta de aclaramiento mucociliar en las vías respiratorias, infertilidad masculina por inmovilidad de los espermatozoides y una inversión completa de los órganos internos llamada situs inversus debido a la falta de dirección celular durante el desarrollo embrionario."
+                        },
+                        {
+                            title: "Microfilamentos de Actina",
+                            definition: "Los microfilamentos son polímeros helicoidales y flexibles con un diámetro promedio de siete a nueve nanómetros, siendo las estructuras más delgadas del citoesqueleto. Se forman por la polimerización de monómeros individuales de actina globular que se ensamblan en filamentos de actina filamentosa en un proceso dependiente de energía por hidrólisis de adenosina trifosfato. Se organizan principalmente en una red tridimensional densa inmediatamente debajo de la membrana plasmática llamada corteza celular, donde determinan la forma externa, facilitan los movimientos de la superficie celular y resisten las fuerzas físicas de tracción mecánica.",
+                            bullets: [
+                                "<strong>Corteza de actina:</strong> Provee soporte estructural y elasticidad a la membrana celular, protegiéndola contra deformaciones mecánicas externas.",
+                                "<strong>Citocinesis:</strong> Participación indispensable en la mitosis a través de la formación del anillo contráctil junto a la proteína motora miosina, el cual se estrecha paulatinamente hasta dividir el citoplasma de la célula madre en dos células hijas.",
+                                "<strong>Deformación de membrana:</strong> Sustentan las proyecciones celulares dinámicas como microvellosidades, filopodios y lamelipodios que permiten la locomoción y la fagocitosis."
+                            ],
+                            clinical: "En la Distrofia Muscular de Duchenne, una mutación recesiva ligada al cromosoma X interrumpe la síntesis de la proteína distrofina. La distrofina tiene el rol fisiológico de conectar los microfilamentos de actina de la corteza celular muscular con las proteínas de la membrana plasmática llamadas sarcolema y la matriz extracelular. En su ausencia, el esfuerzo mecánico de la contracción muscular rasga repetidamente la membrana, provocando la destrucción progresiva de las fibras musculares y debilidad motora severa."
+                        },
+                        {
+                            title: "Filamentos Intermedios",
+                            definition: "Los filamentos intermedios son cuerdas proteicas fibrosas, resistentes y sumamente estables con un diámetro promedio de diez nanómetros. A diferencia de los microtúbulos y los microfilamentos, son estructuras químicamente simétricas que carecen de polaridad y no se asocian a proteínas motoras. Su función principal no es el transporte ni la movilidad, sino proporcionar resistencia puramente mecánica y mantener la integridad física de las células y los tejidos frente a fuerzas de tensión mecánica externas.",
+                            bullets: [
+                                "<strong>Resistencia estructural:</strong> Actúan como cables de alta tensión que absorben las fuerzas de estiramiento físico evitando la lisis celular.",
+                                "<strong>Distribución histológica selectiva:</strong> Se componen de proteínas específicas según el tejido: queratinas en epitelios, desmina en células musculares, vimentina en tejido conectivo, neurofilamentos en neuronas y láminas nucleares en la envoltura nuclear.",
+                                "<strong>Anclaje celular:</strong> Se une físicamente a la membrana en los desmosomas y hemidesmosomas, transmitiendo las fuerzas mecánicas a lo largo del tejido."
+                            ],
+                            clinical: "La Epidermólisis Bullosa Simple es una enfermedad hereditaria causada por mutaciones en los genes que codifican para las queratinas de la capa basal de la epidermis. La falta de filamentos intermedios estables en los queratinocitos impide que estas células resistan el roce físico normal. Ante la menor fricción sobre la piel, las células de la base de la epidermis se desgarran físicamente, ocasionando la separación del tejido y la aparición de ampollas severas en el cuerpo."
+                        }
+                    ],
+                    endomembranas: [
+                        {
+                            title: "Retículo Endoplasmático Rugoso (RER)",
+                            definition: "El RER es un complejo sistema de cisternas y sacos membranosos aplanados que se encuentran en continuidad directa con la envoltura externa del núcleo celular. Su característica distintiva es la presencia de una gran densidad de ribosomas activos anclados en su superficie externa a través de receptores de membrana. El RER representa el sitio primordial para el inicio de la vía secretora y biosintética de la célula, procesando las proteínas antes de su distribución.",
+                            bullets: [
+                                "<strong>Síntesis proteica dirigida:</strong> Fabrica las proteínas solubles destinadas a ser excretadas al exterior, las enzimas destinadas a la digestión lisosómica y las proteínas integrales de membrana.",
+                                "<strong>Plegamiento y modificaciones:</strong> Supervisa el correcto plegamiento espacial de la proteína mediante chaperonas moleculares e introduce la glicosilación inicial.",
+                                "<strong>Vía de control de calidad:</strong> Detecta fallos estructurales en las proteínas y las desvía al citoplasma para su degradación."
+                            ],
+                            clinical: "El estrés del retículo endoplasmático se desencadena por la acumulación anormal de proteínas con plegamiento incorrecto en el interior del orgánulo. La célula responde activando una vía de rescate que detiene la síntesis proteica para aliviar la carga de trabajo. Si esta situación no se resuelve, se activa el programa de muerte celular programada o apoptosis, lo que explica la destrucción de neuronas en patologías neurodegenerativas como el Alzheimer y el Parkinson."
+                        },
+                        {
+                            title: "Retículo Endoplasmático Liso (REL)",
+                            definition: "El REL es una red tridimensional de túbulos membranosos ramificados y lisos que carece de ribosomas en su superficie citosólica. Se conecta directamente con el RER, pero se especializa en procesos bioquímicos de biosíntesis de lípidos, regulación iónica y desintoxicación de agentes nocivos solubles, adaptándose según el tipo celular e histológico.",
+                            bullets: [
+                                "<strong>Síntesis de lípidos:</strong> Sintetiza la totalidad de los fosfolípidos y el colesterol necesarios para la renovación de las membranas, además de hormonas esteroideas en las glándulas endocrinas.",
+                                "<strong>Desintoxicación:</strong> Metaboliza fármacos, drogas y toxinas liposolubles mediante las enzimas del complejo del citocromo P450, convirtiéndolos en compuestos hidrosolubles eliminables por la orina.",
+                                "<strong>Secuestro de calcio:</strong> Almacena de manera activa iones de calcio en el lumen celular, liberándolo rápidamente tras estímulos metabólicos o eléctricos."
+                            ],
+                            clinical: "El consumo repetido de alcohol o fármacos induce una hipertrofia adaptativa de las membranas del retículo endoplasmático liso en las células del hígado, con el fin de aumentar la cantidad de enzimas detoxificantes del citocromo P450. Esto provoca tolerancia farmacológica, lo que significa que el paciente requiere dosis progresivamente mayores de medicamentos para lograr el mismo efecto curativo, ya que su cuerpo los destruye de manera acelerada."
+                        },
+                        {
+                            title: "Tráfico Vesicular y Proteínas de Cubierta",
+                            definition: "El transporte de macromoléculas entre los compartimentos de la vía de endomembranas y el exterior celular se realiza mediante vesículas de transporte que brotan de un orgánulo donador y se fusionan con un orgánulo aceptor. Este flujo sigue un orden secuencial riguroso de cuatro etapas: gemación de la membrana, tránsito guiado por el citoesqueleto, anclaje específico y fusión física de las bicapas lipídicas.",
+                            bullets: [
+                                "<strong>Proteínas de cubierta:</strong> Regulan la gemación y seleccionan la carga. La cubierta COP 2 media el transporte hacia adelante desde el retículo al aparato de Golgi, mientras que la cubierta COP 1 dirige el transporte de retorno para reciclar lípidos y receptores.",
+                                "<strong>Interacciones SNARE:</strong> Proteínas específicas de la vesícula llamadas v-SNARE se entrelazan helicoidalmente con las proteínas t-SNARE del orgánulo de destino, asegurando que la vesícula descargue su contenido únicamente en el compartimento correcto."
+                            ],
+                            clinical: "Las toxinas tetánica y botulínica actúan como enzimas destructoras que cortan de manera específica las proteínas del complejo SNARE en las terminaciones neuronales. Al destruir estas proteínas de anclaje, se impide por completo la fusión de las vesículas sinápticas y la exocitosis de los neurotransmisores hacia el espacio intersináptico, lo que bloquea la comunicación nerviosa y provoca parálisis musculares."
+                        },
+                        {
+                            title: "Aparato de Golgi",
+                            definition: "El aparato de Golgi es un dictiosoma constituido por una serie de cisternas membranasas aplanadas y apiladas en forma de discos que muestran una polarización anatómica y funcional marcada. Actúa como la central de procesamiento químico secundario, empaque y distribución final de los lípidos y proteínas procedentes del retículo endoplasmático.",
+                            bullets: [
+                                "<strong>Polaridad funcional:</strong> La cara cis de entrada recibe las vesículas del retículo endoplasmático; las cisternas mediales modifican los oligosacáridos; y la cara trans de salida clasifica las moléculas hacia sus destinos definitivos.",
+                                "<strong>Señalización lisosomal:</strong> Modifica las enzimas destinadas a la digestión celular añadiendo la etiqueta química Manosa-6-Fosfato.",
+                                "<strong>Vías secretoras:</strong> Separa las vesículas hacia la vía constitutiva de secreción continua y hacia la vía regulada, la cual almacena proteínas para liberarlas ante señales externas."
+                            ],
+                            clinical: "La Enfermedad de Células I se debe a una deficiencia de la enzima que añade la etiqueta de Manosa-6-Fosfato en el aparato de Golgi. Al carecer de esta señalizadora, las hidrolasas destinadas a la digestión son transportadas erróneamente por la vía de secreción constitutiva hacia el exterior celular. Esto deja a los lisosomas internos vacíos de enzimas y repletos de detritos no degradados, lo que causa graves deformidades corporales y retraso psicomotor."
+                        }
+                    ],
+                    organelas: [
+                        {
+                            title: "Endosomas y Lisosomas",
+                            definition: "Los lisosomas son orgánulos esféricos delimitados por una membrana simple que constituyen el sistema digestivo y degradativo de la célula. Albergan en su interior unas cuarenta hidrolasas ácidas capaces de descomponer proteínas, azúcares, lípidos y ácidos nucleicos.",
+                            bullets: [
+                                "<strong>Acidificación activa:</strong> Mantienen un ambiente interno ácido con un pH de cuatro a cinco, impulsado por una bomba de protones vacuolar que gasta energía en forma de ATP.",
+                                "<strong>Protección citoplasmática:</strong> Si el lisosoma se rompe, el pH neutro del citosol inactiva a las hidrolasas, impidiendo la destrucción accidental de la célula.",
+                                "<strong>Maduración vesicular:</strong> Los endosomas tempranos que clasifican material endocitado se acidifican gradualmente convirtiéndose en endosomas tardíos y finalmente fusionándose para formar lisosomas activos."
+                            ],
+                            clinical: "La Enfermedad de Tay-Sachs es un trastorno genético provocado por la deficiencia de la enzima lisosómica hexosaminidasa alfa. Al faltar esta enzima, los lisosomas de las células nerviosas son incapaces de degradar los lípidos gangliósidos en el cerebro. La acumulación progresiva de estos lípidos en los lisosomas neuronales conduce a una degeneración celular masiva del sistema nervioso, provocando ceguera y retraso neurológico severo."
+                        },
+                        {
+                            title: "Autofagia y Mitofagia",
+                            definition: "La autofagia es un mecanismo adaptativo de supervivencia y saneamiento mediante el cual la célula engloba porciones dañadas de su propio citoplasma u orgánulos defectuosos en una vesícula especial para digerirlos y reciclar sus componentes elementales, regulando la homeostasis interna.",
+                            bullets: [
+                                "<strong>Formación de autofagosomas:</strong> Se ensambla una doble membrana lipídica de aislamiento que encierra la estructura diana para formar el autofagosoma, el cual posteriormente se fusiona con un lisosoma para su digestión.",
+                                "<strong>Mitofagia:</strong> Tipo especializado de autofagia que destruye selectivamente mitocondrias envejecidas que ya no producen energía de forma eficiente o que liberan radicales libres dañinos."
+                            ],
+                            clinical: "Las mutaciones en proteínas claves de la mitofagia impiden que las neuronas identifiquen y destruyan las mitocondrias defectuosas. La acumulación crónica de estas mitocondrias dañadas eleva el estrés oxidativo citoplasmático y causa la muerte prematura de las neuronas que producen dopamina en el cerebro, constituyendo la causa fisiopatológica principal del Mal de Parkinson familiar."
+                        },
+                        {
+                            title: "Peroxisomas y Catalasa",
+                            definition: "Los peroxisomas son pequeños orgánulos delimitados por una membrana simple que intervienen en reacciones de oxidación metabólica celular. Carecen de genoma propio y albergan más de cincuenta enzimas oxidasas diferentes encargadas del procesamiento de lípidos complejos.",
+                            bullets: [
+                                "<strong>Oxidación de grasas:</strong> Realizan la degradación inicial de ácidos grasos de cadena muy larga mediante la beta-oxidación antes de enviarlos a las mitocondrias.",
+                                "<strong>Actividad de la Catalasa:</strong> Las oxidaciones generan peróxido de hidrógeno que es sumamente tóxico para la célula. La enzima catalasa destruye inmediatamente este peróxido convirtiéndolo en agua y oxígeno gaseoso inofensivo.",
+                                "<strong>Síntesis de lípidos:</strong> Participan en la fabricación de plasmalógenos esenciales para mantener la vaina de mielina de las neuronas."
+                            ],
+                            clinical: "El Síndrome de Zellweger se produce por mutaciones en los genes que controlan la importación de enzimas hacia el peroxisoma. Como consecuencia, las células no poseen peroxisomas funcionales y acumulan de manera destructiva ácidos grasos de cadena muy larga en el cerebro y en el hígado, provocando defectos severos en la mielinización nerviosa y la muerte del lactante."
+                        }
+                    ],
+                    trafico: [
+                        {
+                            title: "Fagocitosis y Pinocitosis",
+                            definition: "Son mecanismos de transporte en masa que permiten la incorporación hacia el interior celular de macromoléculas, fluidos y restos sólidos extracelulares mediante la invaginación y estrangulamiento de la membrana celular.",
+                            bullets: [
+                                "<strong>Fagocitosis:</strong> Proceso selectivo en el cual células inmunitarias engloban partículas sólidas grandes como bacterias o células muertas mediante la emisión de pseudópodos, estructuras móviles que dependen de la polimerización rápida de filamentos de actina.",
+                                "<strong>Pinocitosis:</strong> Ingestión continua y no selectiva de fluidos extracelulares y solutos disueltos a través de pequeñas fosas de membrana lisas que brotan de forma constante hacia el interior."
+                            ],
+                            clinical: "Ciertos patógenos intracelulares como la bacteria de la tuberculosis han desarrollado la capacidad de sobrevivir en el interior del cuerpo humano tras ser fagocitados por los macrófagos pulmonares. Estas bacterias secretan factores que impiden de forma activa la fusión del fagosoma con el lisosoma ácido, bloqueando la degradación y permitiendo que la bacteria se multiplique dentro de la célula inmunitaria."
+                        },
+                        {
+                            title: "Endocitosis Mediada por Receptores",
+                            definition: "Es el mecanismo de internalización de la membrana plasmática más selectivo y eficiente de la célula. Permite captar y concentrar ligandos específicos que se encuentran en cantidades muy bajas en el medio externo, evitando la incorporación innecesaria de otros componentes.",
+                            bullets: [
+                                "<strong>Receptor y Adaptador:</strong> El ligando se une a su receptor de membrana y los adaptadores reclutan proteínas de clatrina en el citosol.",
+                                "<strong>Fosa de Clatrina:</strong> Las proteínas de clatrina se ensamblan en una malla rígida tridimensional que deforma la membrana hacia adentro formando la fosa revestida.",
+                                "<strong>Escisión por Dinamina:</strong> La enzima dinamina se enrolla alrededor del cuello de la invaginación y consume energía para estrangular y liberar la vesícula en el citoplasma."
+                            ],
+                            clinical: "La Hipercolesterolemia Familiar se debe a mutaciones hereditarias en el gen que codifica para el receptor de lipoproteínas de baja densidad, encargadas del transporte del colesterol en sangre. Al estar dañado el receptor, la célula no puede reclutar clatrina ni endocitar estas lipoproteínas, acumulando niveles masivos de colesterol en el torrente sanguíneo que causan aterosclerosis acelerada e infartos tempranos."
+                        },
+                        {
+                            title: "Exocitosis Regulada y Constitutiva",
+                            definition: "La exocitosis es el proceso de transporte celular mediante el cual las vesículas secretoras internas se aproximan, se acoplan y se fusionan con la membrana plasmática celular, permitiendo verter su contenido al espacio extracelular e incorporar de forma definitiva sus componentes lipídicos y proteicos a la membrana plasmática.",
+                            bullets: [
+                                "<strong>Vía Constitutiva:</strong> Flujo de secreción continuo y no regulado que repone componentes de la membrana y secreta proteínas estructurales de la matriz extracelular en todas las células del organismo.",
+                                "<strong>Vía Regulada:</strong> Exclusiva de células secretoras especializadas como neuronas y células endocrinas. Las vesículas se almacenan en el citoplasma y solo se fusionan tras recibir una señal extracelular que eleve rápidamente los niveles de calcio intracelular.",
+                                "<strong>Enlace de SNARE:</strong> Las proteínas v-SNARE de la vesícula se trenzan con las proteínas t-SNARE de la membrana plasmática, forzando físicamente la apertura del poro de fusión."
+                            ],
+                            clinical: "En las sinapsis químicas del tejido nervioso, la entrada de iones de calcio a través de canales de membrana abiertos por estímulos eléctricos desencadena la exocitosis regulada de las vesículas que contienen neurotransmisores como la acetilcolina. Alteraciones en este complejo de fusión vesicular producen graves trastornos motores por fallo en la transmisión del impulso nervioso a los músculos."
+                        }
+                    ]
+                };
+
+                this.init();
+            }
+
+            init() {
+                // Inyectar eventos en los botones de navegación lateral
+                ['citoesqueleto', 'endomembranas', 'organelas', 'trafico'].forEach(t => {
+                    const btn = document.getElementById(`btn-tab-${t}`);
+                    if (btn) {
+                        btn.onclick = () => this.switchTab(t);
+                    }
+                });
+
+                this.switchTab('citoesqueleto');
+            }
+
+            switchTab(tab) {
+                this.activeTab = tab;
+                this.activeConceptIdx = 0;
+
+                // Actualizar estilos activos de los botones de navegación lateral
+                ['citoesqueleto', 'endomembranas', 'organelas', 'trafico'].forEach(t => {
+                    const btn = document.getElementById(`btn-tab-${t}`);
+                    if (btn) {
+                        if (t === tab) {
+                            btn.className = "bg-accent text-white flex-1 lg:flex-none text-left py-2.5 px-4 rounded-xl text-sm font-semibold transition shadow-sm";
+                        } else {
+                            btn.className = "text-gray-700 hover:bg-gray-100 flex-1 lg:flex-none text-left py-2.5 px-4 rounded-xl text-sm font-medium transition";
+                        }
+                    }
+                });
+
+                // Actualizar etiqueta del módulo
+                const tabTitles = {
+                    citoesqueleto: "Citoesqueleto",
+                    endomembranas: "Endomembranas",
+                    organelas: "Lisosomas y Peroxisomas",
+                    trafico: "Membrana y Tráfico"
+                };
+                document.getElementById('tab-label').innerText = tabTitles[tab];
+
+                this.renderConceptList();
+                this.renderConceptDetails();
+            }
+
+            switchConcept(idx) {
+                this.activeConceptIdx = idx;
+                this.renderConceptList();
+                this.renderConceptDetails();
+            }
+
+            renderConceptList() {
+                const listContainer = document.getElementById('concept-list');
+                listContainer.innerHTML = '';
+                const concepts = this.data[this.activeTab];
+
+                concepts.forEach((concept, idx) => {
+                    const active = idx === this.activeConceptIdx;
+                    const btn = document.createElement('button');
+                    btn.className = active
+                        ? "w-full flex items-center space-x-3 px-3 py-3 rounded-xl text-xs font-bold text-left transition text-accent bg-accent-light border border-accent/25"
+                        : "w-full flex items-center space-x-3 px-3 py-3 rounded-xl text-xs font-bold text-left transition text-gray-700 bg-slate-50 hover:bg-gray-100 border border-gray-200";
+                    
+                    btn.innerHTML = `<span>${concept.title}</span>`;
+                    btn.onclick = () => this.switchConcept(idx);
+                    listContainer.appendChild(btn);
+                });
+            }
+
+            renderConceptDetails() {
+                const detailsContainer = document.getElementById('panel-content');
+                const concept = this.data[this.activeTab][this.activeConceptIdx];
+
+                // Renderizar bullets
+                let bulletsHtml = '<ul class="list-disc list-inside space-y-2 text-xs text-gray-600 leading-relaxed">';
+                concept.bullets.forEach(b => {
+                    bulletsHtml += `<li>${b}</li>`;
+                });
+                bulletsHtml += '</ul>';
+
+                detailsContainer.innerHTML = `
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-accent text-[9px] font-bold uppercase tracking-wider block mb-1">Mecanismo Seleccionado</span>
+                            <h3 class="text-base font-bold text-gray-800">${concept.title}</h3>
+                        </div>
+
+                        <div class="space-y-2">
+                            <h4 class="text-xs font-bold text-gray-700 uppercase tracking-wide">Definición y Estructura</h4>
+                            <p class="text-xs text-gray-600 leading-relaxed">${concept.definition}</p>
+                        </div>
+
+                        <div class="space-y-2">
+                            <h4 class="text-xs font-bold text-gray-700 uppercase tracking-wide">Características Fisiológicas</h4>
+                            ${bulletsHtml}
+                        </div>
+                    </div>
+                `;
+
+                // Actualizar la nota clínica del pie de página del panel lateral
+                document.getElementById('panel-clinical-note').innerHTML = `<strong class="text-accent font-bold font-sans">Relación Médica:</strong> ${concept.clinical}`;
+            }
+        }
+
+        let app;
+        window.onload = () => {
+            app = new AtlasConceptos();
+        };
+
+        function openHelpModal() {
+            document.getElementById('help-modal').classList.remove('hidden');
+        }
+        function closeHelpModal() {
+            document.getElementById('help-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
